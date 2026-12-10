@@ -1,0 +1,10 @@
+#!/bin/sh
+# Download one video as the unprivileged ytdl user into /media/videos.
+umask 002
+[ "$(id -u)" = 0 ] && exec runuser -u ytdl -- "$0" "$@"
+exec /usr/local/bin/yt-dlp --no-playlist --js-runtimes node \
+  -S vcodec:h264,res,acodec:m4a --merge-output-format mp4 \
+  -P /media/videos \
+  -o "%(uploader)s/%(title)s [%(id)s].%(ext)s" \
+  --embed-metadata --embed-thumbnail --write-subs --sub-langs en \
+  "$@"

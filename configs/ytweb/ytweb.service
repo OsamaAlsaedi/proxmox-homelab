@@ -1,0 +1,14 @@
+[Unit]
+Description=Link-drop page for yt-dlp
+After=network-online.target
+
+[Service]
+User=ytdl
+Group=media
+UMask=0002
+EnvironmentFile=/etc/ytweb.env
+ExecStart=/usr/bin/python3 /opt/ytweb/app.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
